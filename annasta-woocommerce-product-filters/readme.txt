@@ -3,7 +3,7 @@ Contributors: annastaa
 Tags: product filter, ajax filter, woocommerce filter, woocommerce product filters, woocommerce products filter
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -128,6 +128,11 @@ We do maintain the program of the new features introduction for the future plugi
 * [Google Fonts](https://fonts.google.com)
 
 == Changelog ==
+
+= 1.8.5.1 =
+* Security fix: improved code security enforcement in the active filters badges. Thanks to Phạm Khắc Sang (Patchstack) for the responsible disclosure.
+* Security fix: improved code security enforcement in the AJAX products shortcode handling.
+* Security fix: improved code security enforcement in the filter items output.
 
 = 1.8.5 =
 * Added "annasta Product Categories" and "annasta Product Brands" lists: menu items (Appearance > Menus), blocks with Navigation block support, and the [annasta_product_categories] / [annasta_product_brands] shortcodes.
@@ -448,6 +453,11 @@ We do maintain the program of the new features introduction for the future plugi
 * Upped Wordpress & WooCommerce versions compliance to 6.1 and 7.1 respectively
 
 For older versions please [visit our changelog archive](https://annasta.net/plugins/annasta-woocommerce-product-filters/changelog-archive).
+
+== Upgrade Notice ==
+
+= 1.8.5.1 =
+Security release. Updating is recommended.
 
 == Installation ==
 

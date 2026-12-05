@@ -540,7 +540,7 @@ if( ! class_exists( 'A_W_F_filter_frontend' ) ) {
 
 				if( $print && $level >= $this->hierarchical_level ) {
 
-					$input_id = A_W_F::$front->preset->caller_id . '-' . $this->var_name . '-' . $slug_for_classes;
+					$input_id = esc_attr( A_W_F::$front->preset->caller_id . '-' . $this->var_name . '-' . $slug_for_classes );
 					$container_classes = array( 'awf-filter-container', 'awf-' . $this->var_name . '-' . $slug_for_classes . '-container' );
 					$label_props = array();
 					$input_classes = $this->input_classes;
@@ -594,7 +594,7 @@ if( ! class_exists( 'A_W_F_filter_frontend' ) ) {
 						}
 					}
 
-					$html .= '<li class="' . implode( ' ', $container_classes ) . '">';
+					$html .= '<li class="' . esc_attr( implode( ' ', $container_classes ) ) . '">';
 					$filter_html = '';
 
 					if( 'single' === $this->settings['type'] ) {
@@ -689,7 +689,7 @@ if( ! class_exists( 'A_W_F_filter_frontend' ) ) {
 							$href = esc_url( $href );
 						}
 
-						$html .= '<a href="' . $href . '"' . $nofollow . ' class="awf-' . $slug_for_classes . '-href"  tabindex="-1">';
+						$html .= '<a href="' . $href . '"' . $nofollow . ' class="awf-' . esc_attr( $slug_for_classes ) . '-href"  tabindex="-1">';
 						$html .= $filter_html;
 						$html .= '</a>';
 

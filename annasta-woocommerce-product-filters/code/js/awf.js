@@ -513,11 +513,11 @@ jQuery( document ).ready( function( $ ){
 						return;
 					}
 
-					$filter_wrappers.filter( '.awf-range' ).find( 'input.awf-filter[value="' + $filter.val() + '"][data-next-value="' + $filter.attr( 'data-next-value' ) + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
+					$filter_wrappers.filter( '.awf-range' ).find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"][data-next-value="' + $filter.attr( 'data-next-value' ) + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
 
 				} else {
 					$filter_wrappers.filter( '.awf-single' ).find( '.awf-filter-container.awf-active' ).removeClass( 'awf-active' ).find( 'input' ).prop( 'checked', false );
-					$filter_wrappers.filter( '.awf-multi' ).find( 'input.awf-filter[value="' + $filter.val() + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
+					$filter_wrappers.filter( '.awf-multi' ).find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
 
 					var $defaults = $filter_wrappers.find( '.awf-default' );
 					if( 0 < $defaults.length ) {
@@ -528,7 +528,7 @@ jQuery( document ).ready( function( $ ){
 				}
 
 			} else {
-				$filter_wrappers.find( 'input.awf-filter[value="' + $filter.val() + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
+				$filter_wrappers.find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"]' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' ).closest( '.awf-filter-container' ).removeClass( 'awf-active' );
 			}
 
 		} else {
@@ -549,16 +549,16 @@ jQuery( document ).ready( function( $ ){
 						return;
 					}
 
-					$filter_containers.find( 'input.awf-filter[value="' + $filter.val() + '"][data-next-value="' + $filter.attr( 'data-next-value' ) + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
+					$filter_containers.find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"][data-next-value="' + $filter.attr( 'data-next-value' ) + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
 
 				} else {
-					$filter_containers.find( 'input.awf-filter[value="' + $filter.val() + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
+					$filter_containers.find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
 				}
 
 			} else {
 				$filter_wrappers.filter( '.awf-single' ).find( '.awf-filter-container.awf-active' ).removeClass( 'awf-active' ).find( 'input' ).prop( 'checked', false ).siblings( 'label' ).attr( 'aria-selected', 'false' );
-				$filter_wrappers.find( 'input.awf-filter[value="' + $filter.val() + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
-				$filter_wrappers.filter( '.awf-multi' ).find( 'input.awf-filter[value="' + $filter.val() + '"]' ).each( function() {
+				$filter_wrappers.find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"]' ).prop( 'checked', true ).siblings( 'label' ).attr( 'aria-selected', 'true' ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
+				$filter_wrappers.filter( '.awf-multi' ).find( 'input.awf-filter[value="' + $.escapeSelector( $filter.val() ) + '"]' ).each( function() {
 					a_w_f.uncheck_parents_and_children( this );
 				});
 			}
@@ -722,7 +722,7 @@ jQuery( document ).ready( function( $ ){
 					}
 
 					$.each( slugs, function( i, slug ) {
-						$filter = $active_filter_containers.find( '.awf-filter[value="' + slug + '"]' ).first();
+						$filter = $active_filter_containers.find( '.awf-filter[value="' + $.escapeSelector( slug ) + '"]' ).first();
 
 						if( 0 < $filter.length ) {
 							a_w_f.create_active_badge( $filter, $filter.closest( '.awf-filter-container' ) );
@@ -800,7 +800,7 @@ jQuery( document ).ready( function( $ ){
 			'aria-label': label
 		}).append( 
 			$( '<i class="fas fa-times"></i>' ),
-			'<span>' + label + '</span>'
+			$( '<span></span>' ).text( label )
 		);
 
 		$badge.on( 'click', function() {
@@ -1668,7 +1668,7 @@ jQuery( document ).ready( function( $ ){
 					if( 'orderby' === k ) { return true; }
 					if( ( 'current_rewrites' in awf_data ) && ( 0 <= awf_data.current_rewrites.indexOf( k ) ) ) { return true; }
 
-					$containers.append( '<input type="hidden" name="' + k + '" value="' + v  + '">' );
+					$containers.append( $( '<input>', { type: 'hidden', name: k, value: v } ) );
 				});
 			}
 		}
@@ -1689,7 +1689,7 @@ jQuery( document ).ready( function( $ ){
 
 			if( 'archive_page' in awf_data ) {
 				$containers.find( 'input:hidden[name="' + awf_data.archive_page + '"],input:hidden[name="' + awf_data.archive_page_tax + '"]' ).remove();
-				$containers.append( '<input type="hidden" name="' + awf_data.archive_page_tax + '" value="' + awf_data.query[awf_data.archive_page]  + '">' );
+				$containers.append( $( '<input>', { type: 'hidden', name: awf_data.archive_page_tax, value: awf_data.query[awf_data.archive_page] } ) );
 			}
 		}
 	};
@@ -1758,12 +1758,12 @@ jQuery( document ).ready( function( $ ){
 
 			} else {
 
-				var $filter = $wrappers.find( '.awf-filter[value="' + v + '"]' ).first();
+				var $filter = $wrappers.find( '.awf-filter[value="' + $.escapeSelector( v ) + '"]' ).first();
 
 				if( 0 === $filter.length ) { return true; }
 
 				if( $filter[0].hasAttribute( 'data-max-name' ) && ( $filter.attr( 'data-max-name' ) in awf_data.query ) ) {
-					var $range_filter = $wrappers.find( '.awf-filter[value="' + v + '"][data-next-value="' + awf_data.query[$filter.attr( 'data-max-name' )] + '"]' ).first();
+					var $range_filter = $wrappers.find( '.awf-filter[value="' + $.escapeSelector( v ) + '"][data-next-value="' + $.escapeSelector( awf_data.query[$filter.attr( 'data-max-name' )] ) + '"]' ).first();
 					if( 0 !== $range_filter.length ) {
 						a_w_f.reset_filter_value( $range_filter, $range_filter.closest( '.awf-filter-container' ) );
 					}
@@ -1928,7 +1928,8 @@ jQuery( document ).ready( function( $ ){
 							if( 'nofollow' in ajax_data && href in ajax_data.nofollow && 1 == ajax_data.nofollow[href] ) {
 								nofollow = 'nofollow';
 							}
-							$links.filter( '.awf-' + slug + '-href' ).attr( 'href', href ).attr( 'rel', nofollow );
+							var link_class = ' awf-' + slug + '-href ';
+							$links.filter( function() { return -1 < ( ' ' + this.className + ' ' ).indexOf( link_class ); } ).attr( 'href', href ).attr( 'rel', nofollow );
 						});
 					});
 				}
@@ -2072,7 +2073,7 @@ jQuery( document ).ready( function( $ ){
 				a_w_f.update_query( $max_filter, $( range_container ), true );
 
 				$( '.awf-filter-wrapper[data-taxonomy="' + taxonomy + '"] .awf-range-filter-container.awf-active' ).removeClass( 'awf-active' ).find( 'input.awf-filter' ).prop( 'checked', false );
-				$( '.awf-filter-wrapper[data-taxonomy="' + taxonomy + '"] .awf-range-filter-container input[value="' + values[0] + '"][data-next-value="' + values[1] + '"]' ).prop( 'checked', true ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
+				$( '.awf-filter-wrapper[data-taxonomy="' + taxonomy + '"] .awf-range-filter-container input[value="' + $.escapeSelector( values[0] ) + '"][data-next-value="' + $.escapeSelector( values[1] ) + '"]' ).prop( 'checked', true ).closest( '.awf-filter-container' ).addClass( 'awf-active' );
 
 			} else {
 				filter_container.noUiSlider.set( [values[0], values[1]] );
@@ -3179,7 +3180,7 @@ jQuery( document ).ready( function( $ ){
 
 			$( this ).on( 'click', function() {
 				if( taxonomy in awf_data.query && -1 === awf_data.query[taxonomy].toString().indexOf( ',' ) ) {
-					$( '.awf-filter[data-taxonomy="' + taxonomy + '"][value="' + awf_data.query[taxonomy] + '"]' ).closest( '.awf-filter-container' ).addClass( 'awf-is-last-active' );
+					$( '.awf-filter[data-taxonomy="' + taxonomy + '"][value="' + $.escapeSelector( awf_data.query[taxonomy] ) + '"]' ).closest( '.awf-filter-container' ).addClass( 'awf-is-last-active' );
 					$( '.awf-active-badge[data-taxonomy="' + taxonomy + '"]' ).addClass( 'awf-is-last-active' );
 				} else {
 					$( '.awf-filter-wrapper[data-taxonomy="' + taxonomy + '"] .awf-filter-container' ).removeClass( 'awf-is-last-active' );
@@ -3189,7 +3190,7 @@ jQuery( document ).ready( function( $ ){
 		});
 
 		if( taxonomy in awf_data.query && -1 === awf_data.query[taxonomy].toString().indexOf( ',' ) ) {
-			$( '.awf-filter[data-taxonomy="' + taxonomy + '"][value="' + awf_data.query[taxonomy] + '"]' ).closest( '.awf-filter-container' ).addClass( 'awf-is-last-active' );
+			$( '.awf-filter[data-taxonomy="' + taxonomy + '"][value="' + $.escapeSelector( awf_data.query[taxonomy] ) + '"]' ).closest( '.awf-filter-container' ).addClass( 'awf-is-last-active' );
 			$( '.awf-active-badge[data-taxonomy="' + taxonomy + '"]' ).addClass( 'awf-is-last-active' );  
 		}
 

@@ -223,7 +223,12 @@ if( ! class_exists('A_W_F_frontend') ) {
 					add_action( 'woocommerce_shortcode_products_loop_no_results', array( $this, 'insert_sc_ajax_vars' ) );
 					add_action( 'woocommerce_shortcode_sale_products_loop_no_results', array( $this, 'insert_sc_ajax_vars' ) );
 
-					$sc_args = isset( $_GET['awf_sc'] ) ? $_GET['awf_sc'] : array();
+					if( isset( $_GET['awf_sc'] ) && is_array( $_GET['awf_sc'] ) ) {
+						foreach( wp_unslash( $_GET['awf_sc'] ) as $name => $value ) {
+							if( is_scalar( $value ) ) { $sc_args[sanitize_key( $name )] = sanitize_text_field( $value ); }
+						}
+					}
+
 					if( isset( $sc_args['awf_on_sale_sc'] ) ) {
 						$sc_args['on_sale'] = 'yes';
 					}
@@ -3990,18 +3995,18 @@ if( ! class_exists('A_W_F_frontend') ) {
 			$shortcode = '[products';
 
 			foreach( $args as $k => $v ) {
-				if( in_array( $k, array( 'limit', 'columns', 'rows', 'page' ) ) ) {
-				$shortcode .= ' ' . $k . '="' . intval( $v ) . '"';
+				if( in_array( $k, array( 'limit', 'columns', 'rows', 'page' ), true ) ) {
+					$shortcode .= ' ' . $k . '="' . intval( $v ) . '"';
 
-				} elseif( in_array( $k, array( 'paginate', 'cache' ) ) ) {
+				} elseif( in_array( $k, array( 'paginate', 'cache' ), true ) ) {
 
 					if( is_string( $v ) ) { $v = strtolower( $v ); }
 					elseif( is_bool( $v ) ) { $v = wc_bool_to_string( $v ); }
 
-					$shortcode .= ' ' . $k . '=' . ( in_array( $v, array( 'false', '0', 'no' ), true ) ? 'false' : 'true' ) . '';
+					$shortcode .= ' ' . $k . '=' . ( in_array( $v, array( 'false', '0', 'no' ), true ) ? 'false' : 'true' );
 
-				} else {
-					$shortcode .= ' ' . sanitize_key( $k ) . '="' . sanitize_text_field( $v ) . '"';
+				} elseif( is_scalar( $v ) && '' !== ( $k = sanitize_key( $k ) ) ) {
+					$shortcode .= ' ' . $k . '="' . str_replace( array( '"', '[', ']' ), '', sanitize_text_field( $v ) ) . '"';
 				}
 			}
 

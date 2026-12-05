@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) or die( 'Access denied' );
 /*
 * Plugin Name:  annasta Filters for WooCommerce
 * Description:  Filter the products of your WooCommerce shop by category, custom taxonomies, attributes, price, stock, on sale products and more!
-* Version:      1.8.5
+* Version:      1.8.5.1
 *
 * Author:       annasta.net
 * Author URI:   https://www.annasta.net
@@ -31,7 +31,7 @@ if ( !defined( 'A_W_F_PLUGIN_URL' ) ) {
     define( 'A_W_F_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 }
 if ( !defined( 'A_W_F_VERSION' ) ) {
-    define( 'A_W_F_VERSION', '1.8.5' );
+    define( 'A_W_F_VERSION', '1.8.5.1' );
 }
 if ( function_exists( 'a_w_f_fs' ) ) {
     a_w_f_fs()->set_basename( false, __FILE__ );
